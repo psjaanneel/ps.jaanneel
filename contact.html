@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact | Janel</title>
+
+<!-- Vogue-inspired typography -->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<!-- Font Awesome social media icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #350810;
+    color: #fff5e9;
+    overflow-x: hidden;
+}
+
+/* =========================
+   BACKGROUND IMAGE SLOT
+========================= */
+
+.contact-page {
+
+    min-height: 100vh;
+    width: 100%;
+
+    /* CHANGE THIS TO YOUR BACKGROUND IMAGE */
+
+    background-image:
+        linear-gradient(
+            rgba(43, 3, 12, 0.65),
+            rgba(43, 3, 12, 0.72)
+        ),
+        url("contact.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    position: relative;
+}
+
+/* Gold border */
+
+.contact-page::before {
+
+    content: "";
+
+    position: fixed;
+    inset: 10px;
+
+    border: 1px solid rgba(212, 175, 55, 0.55);
+
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+
+    width: 100%;
+    min-height: 85px;
+
+    padding: 20px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            rgba(48, 5, 14, 0.97),
+            rgba(75, 13, 27, 0.96)
+        );
+
+    border-bottom: 2px solid #b99751;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    animation: slideDown 1s ease;
+}
+
+/* Logo */
+
+.logo {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+	font-style: italic;
+
+    color: #dfc17e;
+    text-decoration: none;
+
+    transition: 0.4s ease;
+}
+
+.logo:hover {
+
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Navigation links */
+
+.nav-links {
+
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    list-style: none;
+}
+
+.nav-links a {
+
+    font-family: 'Bodoni Moda', serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+
+    color: #fff5e9;
+    text-decoration: none;
+
+    position: relative;
+    transition: 0.4s ease;
+}
+
+/* Animated underline */
+
+.nav-links a::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 0;
+    height: 1.5px;
+
+    left: 50%;
+    bottom: -8px;
+
+    background: #d4af37;
+
+    transform: translateX(-50%);
+    transition: width 0.4s ease;
+}
+
+.nav-links a:hover {
+
+    color: #dfc17e;
+    transform: translateY(-4px);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Active page */
+
+.nav-links a.active {
+    color: #dfc17e;
+}
+
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* =========================
+   CONTACT HEADER
+========================= */
+
+.contact-header {
+
+    text-align: center;
+    padding: 65px 20px 20px;
+
+    animation: fadeIn 1.5s ease;
+}
+
+.contact-header h1 {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(60px, 9vw, 90px);
+
+    font-weight: normal;
+    color: #e5c477;
+
+    text-shadow: 2px 3px 12px rgba(0,0,0,0.5);
+}
+
+.contact-header p {
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+
+    font-style: italic;
+    letter-spacing: 1px;
+
+    color: #f5e4d4;
+    margin-top: 8px;
+}
+
+/* Decorative divider */
+
+.gold-divider {
+
+    text-align: center;
+
+    color: #d4af37;
+    font-size: 25px;
+    letter-spacing: 8px;
+
+    margin: 25px 0;
+}
+
+/* =========================
+   SOCIAL MEDIA CONTAINER
+========================= */
+
+.social-container {
+
+    max-width: 1050px;
+    width: 88%;
+
+    margin: 35px auto 70px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 35px;
+
+    align-items: stretch;
+}
+
+/* =========================
+   SOCIAL MEDIA CARDS
+========================= */
+
+.social-card {
+
+    min-height: 290px;
+
+    padding: 35px 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(105, 25, 42, 0.85),
+            rgba(48, 5, 14, 0.94)
+        );
+
+    border: 1px solid #b99751;
+
+    box-shadow:
+        0 5px 25px rgba(0,0,0,0.35),
+        inset 0 0 15px rgba(212,175,55,0.08);
+
+    position: relative;
+
+    transition: 0.5s ease;
+
+    animation: fadeUp 1.2s ease both;
+}
+
+/* Decorative card corners */
+
+.social-card::before,
+.social-card::after {
+
+    content: "✧";
+
+    position: absolute;
+
+    color: #d4af37;
+    font-size: 23px;
+}
+
+.social-card::before {
+    top: 10px;
+    left: 12px;
+}
+
+.social-card::after {
+    bottom: 10px;
+    right: 12px;
+}
+
+/* Individual animation delays */
+
+.social-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.social-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.social-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+/* Card hover */
+
+.social-card:hover {
+
+    transform: translateY(-12px);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(125, 32, 51, 0.95),
+            rgba(65, 8, 19, 0.98)
+        );
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,0.5),
+        0 0 20px rgba(212,175,55,0.25);
+}
+
+/* =========================
+   SOCIAL ICON FRAMES
+========================= */
+
+.icon-frame {
+
+    width: 100px;
+    height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #d4af37;
+
+    outline: 1px solid rgba(212,175,55,0.55);
+    outline-offset: 5px;
+
+    border-radius: 18px 18px 18px 18px;
+
+    margin-bottom: 28px;
+
+    transition: 0.5s ease;
+
+    position: relative;
+}
+
+/* Gold social icons */
+
+.icon-frame i {
+
+    font-size: 43px;
+    color: #e5c477;
+
+    transition: 0.5s ease;
+}
+
+/* Icon hover animation */
+
+.social-card:hover .icon-frame {
+
+    background: #e5c477;
+    transform: rotate(-5deg) scale(1.08);
+}
+
+.social-card:hover .icon-frame i {
+
+    color: #4a101d;
+    transform: scale(1.12);
+}
+
+/* =========================
+   SOCIAL TITLES
+========================= */
+
+.social-card h2 {
+
+    font-family: 'Bodoni Moda', serif;
+    font-size: 25px;
+
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    color: #f5e4d4;
+
+    margin-bottom: 12px;
+}
+
+/* =========================
+   SOCIAL DESCRIPTION
+========================= */
+
+.social-card p {
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+
+    font-style: italic;
+    line-height: 1.6;
+
+    color: #e6cfc0;
+
+    margin-bottom: 20px;
+}
+
+/* =========================
+   CLICKABLE ACCOUNT LINKS
+========================= */
+
+.social-link {
+
+    display: inline-block;
+
+    font-family: 'Bodoni Moda', serif;
+    font-size: 14px;
+
+    letter-spacing: 1px;
+
+    color: #e5c477;
+    text-decoration: none;
+
+    padding: 9px 22px;
+
+    border: 1px solid #b99751;
+    border-radius: 30px;
+
+    transition: 0.4s ease;
+}
+
+.social-link:hover {
+
+    background: #d4af37;
+    color: #350810;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 0 15px rgba(212,175,55,0.3);
+}
+
+/* =========================
+   CLOSING MESSAGE
+========================= */
+
+.closing-message {
+
+    text-align: center;
+    padding: 25px 20px 75px;
+
+    animation: fadeIn 2s ease;
+}
+
+.closing-message .quote {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(32px, 5vw, 45px);
+
+    color: #e5c477;
+    line-height: 1.5;
+}
+
+.closing-message .decoration {
+
+    color: #d4af37;
+    font-size: 24px;
+
+    margin: 20px 0;
+}
+
+.closing-message .small-text {
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+
+    font-style: italic;
+    color: #f5e4d4;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    background: #29050d;
+
+    padding: 25px;
+    text-align: center;
+
+    border-top: 2px solid #b99751;
+}
+
+footer p {
+
+    font-family: 'Bodoni Moda', serif;
+    font-size: 14px;
+
+    letter-spacing: 1px;
+    color: #e4cfaa;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes slideDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 850px) {
+
+    .social-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .social-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 350px;
+        width: 100%;
+        justify-self: center;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        flex-direction: column;
+        gap: 15px;
+
+        padding: 17px 5%;
+    }
+
+    .logo {
+        font-size: 34px;
+    }
+
+    .nav-links {
+
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .contact-header {
+        padding-top: 50px;
+    }
+
+    .contact-header p {
+        font-size: 19px;
+    }
+
+    .social-container {
+
+        width: 85%;
+
+        grid-template-columns: 1fr;
+        gap: 30px;
+
+        margin-top: 30px;
+    }
+
+    .social-card,
+    .social-card:last-child {
+
+        grid-column: auto;
+
+        max-width: 100%;
+        min-height: 280px;
+    }
+
+    .icon-frame {
+        width: 90px;
+        height: 95px;
+    }
+
+    .icon-frame i {
+        font-size: 38px;
+    }
+
+    .closing-message {
+        padding-bottom: 55px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contact-page">
+
+    <!-- =====================
+         NAVIGATION BAR
+    ====================== -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">p.s.jaanneel ♡</a>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="about me.html">About Me</a>
+            </li>
+
+            <li>
+                <a href="portfolio.html">Portfolio</a>
+            </li>
+
+            <li>
+                <a href="contact.html" class="active">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- =====================
+         CONTACT HEADER
+    ====================== -->
+
+    <header class="contact-header">
+
+        <h1>Let's Connect!</h1>
+
+        <p>
+            Reach out, say hi, or just stay a little longer ♡
+        </p>
+
+        <div class="gold-divider">
+            ── ✧ ──
+        </div>
+
+    </header>
+
+
+    <!-- =====================
+         SOCIAL MEDIA SECTIONS
+    ====================== -->
+
+    <main class="social-container">
+
+
+        <!-- INSTAGRAM -->
+
+        <section class="social-card">
+
+            <div class="icon-frame">
+
+                <i class="fa-brands fa-instagram"></i>
+
+            </div>
+
+            <h2>Instagram</h2>
+
+            <p>
+                A little collection of moments,
+                memories, and glimpses of my life.
+            </p>
+
+            <!-- REPLACE WITH YOUR INSTAGRAM URL -->
+
+            <a
+                href="https://www.instagram.com/p.s.jaanneel/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link">
+
+                Visit Instagram ♡
+
+            </a>
+
+        </section>
+
+
+        <!-- FACEBOOK -->
+
+        <section class="social-card">
+
+            <div class="icon-frame">
+
+                <i class="fa-brands fa-facebook-f"></i>
+
+            </div>
+
+            <h2>Facebook</h2>
+
+            <p>
+                A space where I share updates,
+                experiences, and little pieces of my life.
+            </p>
+
+            <!-- REPLACE WITH YOUR FACEBOOK URL -->
+
+            <a
+                href="https://www.facebook.com/janel.serra.18"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link">
+
+                Visit Facebook ♡
+
+            </a>
+
+        </section>
+
+
+        <!-- TIKTOK -->
+
+        <section class="social-card">
+
+            <div class="icon-frame">
+
+                <i class="fa-brands fa-tiktok"></i>
+
+            </div>
+
+            <h2>TikTok</h2>
+
+            <p>
+                Wander deeper into the mind and musings of Ms. Annederstood.
+            </p>
+
+            <!-- REPLACE WITH YOUR TIKTOK URL -->
+
+            <a
+                href="https://www.tiktok.com/@ms.annederst00d"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link">
+
+                Visit TikTok ♡
+
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================
+         CLOSING MESSAGE
+    ====================== -->
+
+    <div class="closing-message">
+
+        <div class="decoration">
+            ── ✧ ──
+        </div>
+
+        <p class="quote">
+
+            Becoming, creating, and finding beauty along the way. ♡
+
+        </p>
+
+        <div class="decoration">
+            ── ✧ ──
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Janel's Little World
+            | Made with Love ♡
+        </p>
+
+    </footer>
+
+</div>
+
+</body>
+</html>

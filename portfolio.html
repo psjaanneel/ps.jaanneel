@@ -1,0 +1,1090 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portfolio | Janel</title>
+
+<!-- Vogue-inspired fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #f5e8d8;
+    color: #45121c;
+    overflow-x: hidden;
+}
+
+
+/* =================================
+   WEBSITE BACKGROUND IMAGE
+================================= */
+
+.portfolio-page {
+
+    min-height: 100vh;
+    width: 100%;
+
+    /* CHANGE TO YOUR BACKGROUND IMAGE */
+
+    background-image:
+        linear-gradient(
+            rgba(245, 232, 216, 0.76),
+            rgba(245, 232, 216, 0.76)
+        ),
+        url("my portfolio.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    position: relative;
+}
+
+
+/* Decorative border */
+
+.portfolio-page::before {
+
+    content: "";
+
+    position: fixed;
+    inset: 10px;
+
+    border: 1px solid rgba(173, 137, 70, 0.5);
+
+    pointer-events: none;
+    z-index: 20;
+}
+
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+
+    width: 100%;
+    min-height: 85px;
+
+    padding: 20px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            rgba(48, 5, 14, 0.97),
+            rgba(75, 13, 27, 0.96)
+        );
+
+    border-bottom: 2px solid #b99751;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    animation: slideDown 1s ease;
+}
+
+
+/* Logo */
+
+.logo {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+	font-style: italic;
+
+    color: #dfc17e;
+    text-decoration: none;
+
+    transition: 0.4s ease;
+}
+
+.logo:hover {
+
+    color: white;
+    transform: scale(1.1);
+}
+
+
+/* Navigation links */
+
+.nav-links {
+
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    list-style: none;
+}
+
+.nav-links a {
+
+    font-family: 'Bodoni Moda', serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+
+    color: #fff5e9;
+    text-decoration: none;
+
+    position: relative;
+    transition: 0.4s ease;
+}
+
+
+/* Animated underline */
+
+.nav-links a::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 0;
+    height: 1.5px;
+
+    left: 50%;
+    bottom: -8px;
+
+    background: #d4af37;
+
+    transform: translateX(-50%);
+    transition: width 0.4s ease;
+}
+
+.nav-links a:hover {
+
+    color: #dfc17e;
+    transform: translateY(-4px);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* Active page */
+
+.nav-links a.active {
+    color: #dfc17e;
+}
+
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* =================================
+   PORTFOLIO HEADER
+================================= */
+
+.page-header {
+
+    text-align: center;
+
+    padding: 55px 20px 35px;
+
+    animation: fadeIn 1.5s ease;
+}
+
+.page-header h1 {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 8vw, 85px);
+
+    font-weight: normal;
+    color: #641d2d;
+
+    text-shadow: 1px 2px 5px rgba(100, 29, 45, 0.15);
+}
+
+.page-header p {
+
+    font-family: 'Bodoni Moda', serif;
+    font-size: 17px;
+
+    font-style: italic;
+    letter-spacing: 2px;
+
+    color: #805b4e;
+    margin-top: 5px;
+}
+
+.gold-divider {
+
+    margin: 20px auto;
+
+    color: #ae873d;
+    font-size: 25px;
+    letter-spacing: 8px;
+}
+
+
+/* =================================
+   PORTFOLIO GRID
+================================= */
+
+.portfolio-container {
+
+    width: 85%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+    padding: 15px 0 85px;
+
+}
+
+
+/* Grid arrangement:
+   3 cards on first row
+   2 centered cards on second row
+*/
+
+.portfolio-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(6, 1fr);
+
+    gap: 35px 30px;
+
+    justify-items: center;
+    align-items: stretch;
+}
+
+
+/* First three cards */
+
+.portfolio-card:nth-child(1),
+.portfolio-card:nth-child(2),
+.portfolio-card:nth-child(3) {
+
+    grid-column: span 2;
+}
+
+
+/* Last two cards centered */
+
+.portfolio-card:nth-child(4) {
+
+    grid-column: 2 / span 2;
+}
+
+.portfolio-card:nth-child(5) {
+
+    grid-column: 4 / span 2;
+}
+
+
+/* =================================
+   INDIVIDUAL PORTFOLIO CARDS
+================================= */
+
+.portfolio-card {
+
+    width: 100%;
+    max-width: 270px;
+
+    text-decoration: none;
+    color: inherit;
+
+    display: block;
+
+    animation: fadeUp 1s ease both;
+
+    transition: transform 0.4s ease;
+}
+
+
+/* Slightly staggered entrance */
+
+.portfolio-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.portfolio-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.portfolio-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.portfolio-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.portfolio-card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+
+/* Hover movement */
+
+.portfolio-card:hover {
+
+    transform: translateY(-10px) scale(1.02);
+}
+
+
+/* =================================
+   CARD FRAME
+================================= */
+
+.card-frame {
+
+    width: 100%;
+
+    padding: 9px;
+
+    background: #fff8ed;
+
+    border: 1px solid #b99751;
+
+    outline: 1px solid rgba(185, 151, 81, 0.6);
+    outline-offset: 4px;
+
+    box-shadow:
+        0 5px 18px rgba(70, 15, 25, 0.18);
+
+    position: relative;
+
+    transition: 0.4s ease;
+}
+
+.portfolio-card:hover .card-frame {
+
+    border-color: #641d2d;
+
+    box-shadow:
+        0 10px 28px rgba(70, 15, 25, 0.3);
+}
+
+
+/* =================================
+   CARD TITLE
+================================= */
+
+.card-title {
+
+    width: 100%;
+
+    padding: 11px 5px;
+
+    text-align: center;
+
+    background: #53101e;
+
+    border-bottom: 1px solid #c5a35b;
+
+    color: #f5e8d8;
+
+    font-family: 'Bodoni Moda', serif;
+    font-size: 19px;
+
+    font-style: italic;
+    letter-spacing: 1px;
+
+    transition: 0.4s ease;
+}
+
+.portfolio-card:hover .card-title {
+
+    background: #8a263b;
+    color: #fff5e9;
+}
+
+
+/* =================================
+   CARD IMAGE SLOTS
+================================= */
+
+.card-image {
+
+    width: 100%;
+    height: 190px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    background: #e8d4c1;
+}
+
+.card-image img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.7s ease;
+}
+
+
+/* Image zoom animation */
+
+.portfolio-card:hover .card-image img {
+
+    transform: scale(1.12);
+}
+
+
+/* Gold overlay */
+
+.card-image::after {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: rgba(80, 10, 25, 0);
+
+    transition: 0.4s ease;
+}
+
+.portfolio-card:hover .card-image::after {
+
+    background: rgba(80, 10, 25, 0.13);
+}
+
+
+/* =================================
+   CLICK INDICATOR
+================================= */
+
+.card-bottom {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    padding: 8px 3px 3px;
+}
+
+.arrow-circle {
+
+    width: 29px;
+    height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #53101e;
+    border: 1px solid #c5a35b;
+
+    color: #fff5e9;
+
+    font-size: 18px;
+
+    transition: 0.4s ease;
+}
+
+.portfolio-card:hover .arrow-circle {
+
+    background: #c5a35b;
+    color: #53101e;
+
+    transform: rotate(-45deg);
+}
+
+
+/* =================================
+   DECORATIVE DETAILS
+================================= */
+
+.decoration {
+
+    position: absolute;
+
+    color: #a77d3b;
+
+    pointer-events: none;
+
+    animation: float 4s ease-in-out infinite;
+}
+
+.decoration-one {
+
+    top: 200px;
+    left: 4%;
+
+    font-size: 35px;
+}
+
+.decoration-two {
+
+    top: 450px;
+    right: 5%;
+
+    font-size: 40px;
+    animation-delay: 1s;
+}
+
+.decoration-three {
+
+    bottom: 100px;
+    left: 6%;
+
+    font-size: 35px;
+    animation-delay: 2s;
+}
+
+
+/* =================================
+   CLOSING QUOTE
+================================= */
+
+.closing-quote {
+
+    text-align: center;
+
+    padding: 20px 20px 65px;
+}
+
+.closing-quote p {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+
+    color: #641d2d;
+}
+
+.closing-quote span {
+
+    display: block;
+
+    margin-top: 10px;
+
+    color: #ae873d;
+    font-size: 23px;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+
+    background: #350810;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border-top: 2px solid #b99751;
+}
+
+footer p {
+
+    font-family: 'Bodoni Moda', serif;
+
+    color: #e4cfaa;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes slideDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 850px) {
+
+    .portfolio-container {
+        width: 90%;
+    }
+
+    .portfolio-grid {
+        gap: 28px 20px;
+    }
+
+    .card-image {
+        height: 165px;
+    }
+
+    .card-title {
+        font-size: 17px;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        flex-direction: column;
+        gap: 15px;
+
+        padding: 17px 5%;
+    }
+
+    .logo {
+        font-size: 34px;
+    }
+
+    .nav-links {
+
+        gap: 20px;
+
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .page-header {
+        padding-top: 45px;
+    }
+
+    .portfolio-container {
+        width: 88%;
+    }
+
+    /* Two cards per row on mobile */
+
+    .portfolio-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 28px 18px;
+    }
+
+    .portfolio-card:nth-child(1),
+    .portfolio-card:nth-child(2),
+    .portfolio-card:nth-child(3),
+    .portfolio-card:nth-child(4),
+    .portfolio-card:nth-child(5) {
+
+        grid-column: auto;
+
+    }
+
+    .portfolio-card:nth-child(5) {
+
+        grid-column: 1 / -1;
+
+        width: 75%;
+        max-width: 270px;
+    }
+
+    .card-image {
+        height: 155px;
+    }
+
+    .card-title {
+        font-size: 15px;
+        padding: 9px 3px;
+    }
+
+    .closing-quote p {
+        font-size: 31px;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .portfolio-grid {
+        gap: 25px 13px;
+    }
+
+    .card-image {
+        height: 130px;
+    }
+
+    .card-title {
+        font-size: 13px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="portfolio-page">
+
+
+    <!-- =========================
+         NAVIGATION BAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">p.s.jaanneel ♡</a>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="about me.html">About Me</a>
+            </li>
+
+            <li>
+                <a href="portfolio.html" class="active">Portfolio</a>
+            </li>
+
+            <li>
+                <a href="contact.html">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- =========================
+         DECORATIVE ELEMENTS
+    ========================== -->
+
+    <span class="decoration decoration-one">✧</span>
+
+    <span class="decoration decoration-two">✿</span>
+
+    <span class="decoration decoration-three">❀</span>
+
+
+
+    <!-- =========================
+         PORTFOLIO HEADER
+    ========================== -->
+
+    <header class="page-header">
+
+        <h1>My Portfolio</h1>
+
+        <p>A collection of my little creations ♡</p>
+
+        <div class="gold-divider">
+            ── ✧ ──
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         PORTFOLIO CARDS
+    ========================== -->
+
+    <main class="portfolio-container">
+
+        <div class="portfolio-grid">
+
+
+            <!-- =================
+                 1. DRINKS
+            ================== -->
+
+            <a href="drinks.html" class="portfolio-card">
+
+                <div class="card-frame">
+
+                    <h2 class="card-title">
+                        Drinks
+                    </h2>
+
+                    <div class="card-image">
+
+                        <img
+                            src="drinks.jpg"
+                            alt="Drinks Collection"
+                        >
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="arrow-circle">➜</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- =================
+                 2. FITS
+            ================== -->
+
+            <a href="fits.html" class="portfolio-card">
+
+                <div class="card-frame">
+
+                    <h2 class="card-title">
+                        Fits
+                    </h2>
+
+                    <div class="card-image">
+
+                        <img
+                            src="fits.jpg"
+                            alt="Fits Collection"
+                        >
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="arrow-circle">➜</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- =================
+                 3. FASHION SKETCHES
+            ================== -->
+
+            <a href="fashion sketches.html" class="portfolio-card">
+
+                <div class="card-frame">
+
+                    <h2 class="card-title">
+                        Fashion Sketches
+                    </h2>
+
+                    <div class="card-image">
+
+                        <img
+                            src="fashion.jpg"
+                            alt="Fashion Sketches"
+                        >
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="arrow-circle">➜</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- =================
+                 4. POEMS
+            ================== -->
+
+            <a href="poems.html" class="portfolio-card">
+
+                <div class="card-frame">
+
+                    <h2 class="card-title">
+                        Poems
+                    </h2>
+
+                    <div class="card-image">
+
+                        <img
+                            src="poems.jpg"
+                            alt="Poems Collection"
+                        >
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="arrow-circle">➜</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- =================
+                 5. OTHERS
+            ================== -->
+
+            <a href="others.html" class="portfolio-card">
+
+                <div class="card-frame">
+
+                    <h2 class="card-title">
+                        Others
+                    </h2>
+
+                    <div class="card-image">
+
+                        <img
+                            src="others.jpg"
+                            alt="Other Creative Works"
+                        >
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="arrow-circle">➜</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =========================
+         CLOSING QUOTE
+    ========================== -->
+
+    <div class="closing-quote">
+
+        <p>
+            "A little piece of me in everything I create."
+        </p>
+
+        <span>✧ ♡ ✧</span>
+
+    </div>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+            © 2026 Janel's Little World
+            | Made with Love ♡
+        </p>
+
+    </footer>
+
+
+</div>
+
+</body>
+</html>

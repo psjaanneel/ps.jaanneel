@@ -1,0 +1,1059 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Others | Janel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #310710;
+    font-family: 'Bodoni Moda', serif;
+    overflow-x: hidden;
+}
+
+
+/* =================================
+   WEBSITE BACKGROUND IMAGE
+================================= */
+
+.others-page {
+
+    min-height: 100vh;
+    width: 100%;
+
+    background-image:
+        linear-gradient(
+            rgba(43, 5, 14, 0.68),
+            rgba(43, 5, 14, 0.75)
+        ),
+        url("5others.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding-bottom: 45px;
+}
+
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+
+    width: 100%;
+    min-height: 80px;
+
+    padding: 18px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(48, 5, 14, 0.97);
+
+    border-bottom: 2px solid #b99751;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    animation: slideDown 1s ease;
+}
+
+.logo {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+	font-style: italic;
+
+    color: #dfc17e;
+    text-decoration: none;
+
+    transition: 0.4s ease;
+}
+
+.logo:hover {
+
+    color: white;
+    transform: scale(1.1);
+}
+
+.nav-links {
+
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    list-style: none;
+}
+
+.nav-links a {
+
+    font-family: 'Bodoni Moda', serif;
+    font-size: 16px;
+
+    letter-spacing: 1px;
+
+    color: #fff5e9;
+    text-decoration: none;
+
+    position: relative;
+
+    transition: 0.4s ease;
+}
+
+.nav-links a::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 0;
+    height: 1.5px;
+
+    left: 50%;
+    bottom: -8px;
+
+    background: #d4af37;
+
+    transform: translateX(-50%);
+
+    transition: width 0.4s ease;
+}
+
+.nav-links a:hover {
+
+    color: #dfc17e;
+    transform: translateY(-4px);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a.active {
+    color: #dfc17e;
+}
+
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* =================================
+   PAGE HEADER
+================================= */
+
+.page-header {
+
+    text-align: center;
+
+    padding: 45px 15px 30px;
+
+    animation: fadeIn 1.5s ease;
+}
+
+.page-header h1 {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: clamp(55px, 8vw, 85px);
+
+    font-weight: normal;
+
+    color: #e5c477;
+}
+
+.page-header p {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 15px;
+
+    font-style: italic;
+
+    letter-spacing: 2px;
+
+    color: #fff5e9;
+
+    margin-top: 5px;
+}
+
+.header-divider {
+
+    color: #d4af37;
+
+    font-size: 22px;
+
+    letter-spacing: 8px;
+
+    margin-top: 12px;
+}
+
+
+/* =================================
+   MAGAZINE CONTAINER
+================================= */
+
+.magazine-container {
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 20px 15px;
+
+    perspective: 1800px;
+}
+
+
+/* =================================
+   SQUARE MAGAZINE
+================================= */
+
+.book {
+
+    width: min(78vw, 550px);
+
+    aspect-ratio: 1 / 1;
+
+    position: relative;
+
+    transform-style: preserve-3d;
+
+    filter:
+        drop-shadow(0 15px 22px rgba(0,0,0,0.6));
+}
+
+
+/* BOOK SPINE */
+
+.book::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: -7px;
+
+    width: 8px;
+
+    background: linear-gradient(
+        to right,
+        #4a111e,
+        #d4af37,
+        #6b2430
+    );
+
+    z-index: 100;
+}
+
+
+/* =================================
+   MAGAZINE PAGES
+================================= */
+
+.magazine-page {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    transform-origin: left center;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 1s cubic-bezier(.65,0,.35,1);
+
+    background: #f5e8d8;
+
+    border: 2px solid #d4af37;
+
+    backface-visibility: hidden;
+
+    overflow: hidden;
+}
+
+.magazine-page.flipped {
+
+    transform: rotateY(-180deg);
+}
+
+
+/* =================================
+   PHOTO SLOT
+================================= */
+
+.page-front {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: #f5e8d8;
+
+    backface-visibility: hidden;
+
+    overflow: hidden;
+}
+
+
+/* PHOTO */
+
+.page-photo {
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #4a111e;
+}
+
+.page-photo img {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    transition: transform 1.2s ease;
+}
+
+
+/* IMAGE HOVER */
+
+.magazine-page:hover .page-photo img {
+
+    transform: scale(1.04);
+}
+
+
+/* =================================
+   GOLD PHOTO FRAME
+================================= */
+
+.page-front::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border: 1px solid rgba(212,175,55,0.85);
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+
+/* =================================
+   BACK OF MAGAZINE PAGE
+================================= */
+
+.page-back {
+
+    position: absolute;
+
+    inset: 0;
+
+    transform: rotateY(180deg);
+
+    backface-visibility: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #5c1728,
+        #310710
+    );
+
+    border: 5px double #d4af37;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-decoration {
+
+    width: 85%;
+    height: 85%;
+
+    border: 1px solid #d4af37;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-decoration span {
+
+    color: #e5c477;
+
+    font-size: 35px;
+}
+
+
+/* =================================
+   BOOK CONTROLS
+================================= */
+
+.book-controls {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 28px;
+
+    margin-top: 28px;
+}
+
+
+/* ARROWS */
+
+.arrow-btn {
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    border: 1px solid #d4af37;
+
+    background: rgba(65, 12, 25, 0.9);
+
+    color: #e5c477;
+
+    font-size: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.4s ease;
+}
+
+.arrow-btn:hover {
+
+    background: #d4af37;
+
+    color: #350810;
+
+    transform: scale(1.15);
+}
+
+.arrow-btn:disabled {
+
+    opacity: 0.3;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* PAGE COUNTER */
+
+.page-counter {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    color: #fff5e9;
+
+    min-width: 75px;
+
+    text-align: center;
+}
+
+
+/* =================================
+   DECORATIVE FOOTER
+================================= */
+
+.closing-note {
+
+    text-align: center;
+
+    padding: 45px 15px 35px;
+}
+
+.closing-note p {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 35px;
+
+    color: #e5c477;
+}
+
+.closing-note span {
+
+    display: block;
+
+    font-size: 23px;
+
+    color: #d4af37;
+
+    margin-top: 10px;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+
+    background: #350810;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border-top: 2px solid #b99751;
+}
+
+footer p {
+
+    font-family: 'Bodoni Moda', serif;
+
+    color: #e4cfaa;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes slideDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        padding: 17px 5%;
+    }
+
+    .logo {
+        font-size: 34px;
+    }
+
+    .nav-links {
+
+        gap: 20px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .book {
+
+        width: min(86vw, 430px);
+    }
+
+    .book-controls {
+        gap: 20px;
+    }
+
+    .closing-note p {
+        font-size: 29px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+
+        animation-duration: 0.01ms !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="others-page">
+
+
+<!-- =================================
+     NAVIGATION BAR
+================================= -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="logo">
+        p.s.jaanneel ♡
+    </a>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">Home</a>
+        </li>
+
+        <li>
+            <a href="about me.html">About Me</a>
+        </li>
+
+        <li>
+            <a href="portfolio.html" class="active">Portfolio</a>
+        </li>
+
+        <li>
+            <a href="contact.html">Contact</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =================================
+     PAGE HEADER
+================================= -->
+
+<header class="page-header">
+
+    <h1>Others</h1>
+
+    <p>A little collection of everything else ♡</p>
+
+    <div class="header-divider">
+        ── ✧ ──
+    </div>
+
+</header>
+
+
+<!-- =================================
+     INTERACTIVE PHOTO MAGAZINE
+================================= -->
+
+<main class="magazine-container">
+
+
+    <div class="book" id="book">
+
+        <!--
+        JAVASCRIPT AUTOMATICALLY
+        CREATES 10 SQUARE PHOTO PAGES.
+        -->
+
+    </div>
+
+
+    <!-- BOOK CONTROLS -->
+
+    <div class="book-controls">
+
+        <button
+            class="arrow-btn"
+            id="prevBtn"
+            aria-label="Previous page"
+            disabled
+        >
+            &#8592;
+        </button>
+
+        <span class="page-counter" id="pageCounter">
+            01 / 10
+        </span>
+
+        <button
+            class="arrow-btn"
+            id="nextBtn"
+            aria-label="Next page"
+        >
+            &#8594;
+        </button>
+
+    </div>
+
+</main>
+
+
+<!-- =================================
+     CLOSING DECORATION
+================================= -->
+
+<div class="closing-note">
+
+    <p>
+        "A little bit of everything."
+    </p>
+
+    <span>✧ ♡ ✧</span>
+
+</div>
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer>
+
+    <p>
+        © 2026 Janel's Little World
+        | Made with Love ♡
+    </p>
+
+</footer>
+
+
+</div>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+
+/* =================================
+   10 PHOTO SLOTS
+================================= */
+
+/*
+REPLACE THE IMAGE FILENAMES
+WITH YOUR OWN PHOTOGRAPHS.
+
+images/others-01.jpg
+images/others-02.jpg
+...
+images/others-10.jpg
+
+NO TITLES OR CAPTIONS WILL
+APPEAR ON THE MAGAZINE PAGES.
+*/
+
+
+const photos = [
+
+    "c1.jpg",
+
+    "c2.jpg",
+
+    "c3.jpg",
+
+    "c4.jpg",
+
+    "c5.jpg",
+
+    "c6.jpg",
+
+    "c7.jpg",
+
+    "c8.jpg",
+
+    "c9.jpg",
+
+    "c10.jpg"
+
+];
+
+
+/* =================================
+   CREATE THE BOOK
+================================= */
+
+const book = document.getElementById("book");
+
+
+/* =================================
+   GENERATE 10 MAGAZINE PAGES
+================================= */
+
+photos.forEach((photo, index) => {
+
+    const page = document.createElement("div");
+
+    page.className = "magazine-page";
+
+    page.style.zIndex = photos.length - index;
+
+    page.innerHTML = `
+
+        <div class="page-front">
+
+            <div class="page-photo">
+
+                <img
+                    src="${photo}"
+                    alt="Personal collection photograph ${index + 1}"
+                    loading="${index < 2 ? "eager" : "lazy"}"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="page-back">
+
+            <div class="back-decoration">
+
+                <span>✧</span>
+
+            </div>
+
+        </div>
+
+    `;
+
+    book.appendChild(page);
+
+});
+
+
+/* =================================
+   PAGE-TURNING SYSTEM
+================================= */
+
+const pages = document.querySelectorAll(".magazine-page");
+
+const nextBtn = document.getElementById("nextBtn");
+
+const prevBtn = document.getElementById("prevBtn");
+
+const pageCounter = document.getElementById("pageCounter");
+
+let currentPage = 0;
+
+let isTurning = false;
+
+
+/* =================================
+   UPDATE BOOK
+================================= */
+
+function updateBook() {
+
+    pages.forEach((page, index) => {
+
+        if (index < currentPage) {
+
+            page.classList.add("flipped");
+
+            page.style.zIndex = index + 1;
+
+        } else {
+
+            page.classList.remove("flipped");
+
+            page.style.zIndex = pages.length - index;
+
+        }
+
+    });
+
+
+    /* PAGE COUNTER */
+
+    pageCounter.textContent =
+
+        String(currentPage + 1).padStart(2, "0")
+
+        + " / "
+
+        + String(pages.length).padStart(2, "0");
+
+
+    /* BUTTON STATES */
+
+    prevBtn.disabled = currentPage === 0;
+
+    nextBtn.disabled = currentPage === pages.length - 1;
+
+}
+
+
+/* =================================
+   NEXT PAGE
+================================= */
+
+nextBtn.addEventListener("click", () => {
+
+    if (
+        currentPage < pages.length - 1 &&
+        !isTurning
+    ) {
+
+        isTurning = true;
+
+        currentPage++;
+
+        updateBook();
+
+        setTimeout(() => {
+
+            isTurning = false;
+
+        }, 1050);
+
+    }
+
+});
+
+
+/* =================================
+   PREVIOUS PAGE
+================================= */
+
+prevBtn.addEventListener("click", () => {
+
+    if (
+        currentPage > 0 &&
+        !isTurning
+    ) {
+
+        isTurning = true;
+
+        currentPage--;
+
+        updateBook();
+
+        setTimeout(() => {
+
+            isTurning = false;
+
+        }, 1050);
+
+    }
+
+});
+
+
+/* =================================
+   KEYBOARD NAVIGATION
+================================= */
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "ArrowRight") {
+
+        nextBtn.click();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        prevBtn.click();
+
+    }
+
+});
+
+
+/* =================================
+   INITIALIZE
+================================= */
+
+updateBook();
+
+
+</script>
+
+</body>
+
+</html>

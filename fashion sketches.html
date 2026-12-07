@@ -1,0 +1,1498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fashion Sketches | Janel</title>
+
+<!-- VOGUE-INSPIRED TYPOGRAPHY -->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #350810;
+    overflow-x: hidden;
+}
+
+/* =========================
+   WEBSITE BACKGROUND
+========================= */
+
+.sketch-page {
+
+    min-height: 100vh;
+    width: 100%;
+
+    position: relative;
+
+    /* WEBSITE BACKGROUND IMAGE SLOT */
+
+    background-image:
+        linear-gradient(
+            rgba(39, 5, 13, 0.65),
+            rgba(39, 5, 13, 0.72)
+        ),
+        url("3fashion.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding-bottom: 40px;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+
+    width: 100%;
+    min-height: 80px;
+
+    padding: 20px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(48, 5, 14, 0.97);
+
+    border-bottom: 2px solid #b99751;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    animation: slideDown 1s ease;
+}
+
+.logo {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+	font-style: italic;
+
+    color: #dfc17e;
+    text-decoration: none;
+
+    transition: 0.4s ease;
+}
+
+.logo:hover {
+
+    color: white;
+    transform: scale(1.1);
+}
+
+.nav-links {
+
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    list-style: none;
+}
+
+.nav-links a {
+
+    font-family: 'Bodoni Moda', serif;
+    font-size: 16px;
+
+    letter-spacing: 1px;
+
+    color: #fff5e9;
+    text-decoration: none;
+
+    position: relative;
+
+    transition: 0.4s ease;
+}
+
+.nav-links a::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 0;
+    height: 1.5px;
+
+    left: 50%;
+    bottom: -8px;
+
+    background: #d4af37;
+
+    transform: translateX(-50%);
+
+    transition: width 0.4s ease;
+}
+
+.nav-links a:hover {
+
+    color: #dfc17e;
+    transform: translateY(-4px);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a.active {
+    color: #dfc17e;
+}
+
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+
+    text-align: center;
+
+    padding: 40px 15px 25px;
+
+    animation: fadeIn 1.5s ease;
+}
+
+.page-header h1 {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: clamp(48px, 8vw, 82px);
+
+    font-weight: normal;
+
+    color: #e5c477;
+}
+
+.page-header p {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 16px;
+    font-style: italic;
+
+    letter-spacing: 2px;
+
+    color: #fff5e9;
+
+    margin-top: 5px;
+}
+
+.header-divider {
+
+    color: #d4af37;
+
+    font-size: 23px;
+
+    letter-spacing: 8px;
+
+    margin-top: 12px;
+}
+
+/* =========================
+   BOOK CONTAINER
+========================= */
+
+.book-container {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 15px 15px 25px;
+
+    perspective: 1800px;
+}
+
+/* =========================
+   MAGAZINE BOOK
+========================= */
+
+.book {
+
+    width: min(86vw, 410px);
+
+    height: min(125vw, 610px);
+
+    min-height: 440px;
+    max-height: 610px;
+
+    position: relative;
+
+    transform-style: preserve-3d;
+
+    filter:
+        drop-shadow(0 15px 20px rgba(0,0,0,0.55));
+}
+
+/* Book spine */
+
+.book::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: -7px;
+
+    width: 8px;
+
+    background: linear-gradient(
+        to right,
+        #4a111e,
+        #d4af37,
+        #6b2430
+    );
+
+    z-index: 50;
+}
+
+/* =========================
+   INDIVIDUAL BOOK PAGES
+========================= */
+
+.magazine-page {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    transform-origin: left center;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 1s cubic-bezier(.65,0,.35,1);
+
+    background: #f5e8d8;
+
+    border: 2px solid #d4af37;
+
+    backface-visibility: hidden;
+}
+
+/* PAGE TURN ANIMATION */
+
+.magazine-page.flipped {
+
+    transform: rotateY(-180deg);
+}
+
+/* =========================
+   FRONT OF PAGE
+========================= */
+
+.page-front {
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #f5e8d8;
+
+    overflow: hidden;
+
+    backface-visibility: hidden;
+}
+
+/* Inner gold frame */
+
+.page-front::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 9px;
+
+    border: 1px solid rgba(169, 128, 61, 0.85);
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+/* =========================
+   FULL-PAGE IMAGE SLOT
+========================= */
+
+.page-photo {
+
+    width: 100%;
+    height: 82%;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #4a111e;
+}
+
+/* IMAGE */
+
+.page-photo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+    transition: transform 0.9s ease;
+}
+
+/* Image hover animation */
+
+.magazine-page:hover .page-photo img {
+
+    transform: scale(1.035);
+}
+
+/* Photo overlay */
+
+.page-photo::after {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(30,5,10,0.04),
+        transparent 65%,
+        rgba(30,5,10,0.12)
+    );
+
+    pointer-events: none;
+}
+
+/* =========================
+   IMAGE TYPE LABEL
+========================= */
+
+.image-label {
+
+    position: absolute;
+
+    top: 23px;
+    left: 22px;
+
+    padding: 6px 13px;
+
+    background: rgba(55, 8, 19, 0.85);
+
+    border: 1px solid #d4af37;
+
+    color: #f4dfad;
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    z-index: 4;
+}
+
+/* =========================
+   TITLE AND DESCRIPTION
+========================= */
+
+.page-caption {
+
+    height: 18%;
+
+    min-height: 90px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background: #f5e8d8;
+
+    padding: 8px 15px;
+}
+
+.page-caption h2 {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: clamp(18px, 4.5vw, 25px);
+
+    font-weight: 500;
+    font-style: italic;
+
+    letter-spacing: 1px;
+
+    color: #641d2d;
+
+    margin-bottom: 3px;
+}
+
+.page-caption p {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 14px;
+    font-style: italic;
+
+    line-height: 1.3;
+
+    color: #99734e;
+}
+
+/* =========================
+   BACK OF MAGAZINE PAGE
+========================= */
+
+.page-back {
+
+    position: absolute;
+    inset: 0;
+
+    transform: rotateY(180deg);
+
+    backface-visibility: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #5c1728,
+        #310710
+    );
+
+    border: 5px double #d4af37;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-decoration {
+
+    width: 85%;
+    height: 90%;
+
+    border: 1px solid #d4af37;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #e5c477;
+
+    text-align: center;
+}
+
+.back-decoration .ornament {
+
+    font-size: 40px;
+    margin: 12px;
+}
+
+.back-decoration p {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+}
+
+.back-decoration span {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    margin-top: 10px;
+}
+
+/* =========================
+   BOOK CONTROLS
+========================= */
+
+.book-controls {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+
+    margin-top: 25px;
+}
+
+/* Arrow buttons */
+
+.arrow-btn {
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    border: 1px solid #d4af37;
+
+    background: rgba(65, 12, 25, 0.9);
+
+    color: #e5c477;
+
+    font-size: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.4s ease;
+}
+
+.arrow-btn:hover {
+
+    background: #d4af37;
+
+    color: #350810;
+
+    transform: scale(1.15);
+}
+
+.arrow-btn:disabled {
+
+    opacity: 0.3;
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+/* PAGE COUNTER */
+
+.page-counter {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    color: #fff5e9;
+
+    min-width: 100px;
+
+    text-align: center;
+}
+
+/* =========================
+   INSTRUCTIONS
+========================= */
+
+.book-instruction {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 17px;
+    font-style: italic;
+
+    color: #e5c477;
+
+    text-align: center;
+
+    margin-top: 18px;
+}
+
+/* =========================
+   COLLECTION INFORMATION
+========================= */
+
+.collection-note {
+
+    max-width: 550px;
+
+    margin: 30px auto 0;
+
+    padding: 22px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(212,175,55,0.65);
+    border-bottom: 1px solid rgba(212,175,55,0.65);
+}
+
+.collection-note h3 {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 17px;
+
+    color: #e5c477;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+.collection-note p {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 16px;
+
+    color: #fff5e9;
+
+    line-height: 1.7;
+}
+
+/* =========================
+   CLOSING QUOTE
+========================= */
+
+.closing-note {
+
+    text-align: center;
+
+    padding: 40px 15px 45px;
+}
+
+.closing-note p {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 35px;
+
+    color: #e5c477;
+}
+
+.closing-note span {
+
+    display: block;
+
+    font-size: 23px;
+
+    color: #d4af37;
+
+    margin-top: 10px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    background: #350810;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border-top: 2px solid #b99751;
+}
+
+footer p {
+
+    font-family: 'Bodoni Moda', serif;
+
+    color: #e4cfaa;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes slideDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        flex-direction: column;
+        gap: 15px;
+
+        padding: 17px 5%;
+    }
+
+    .logo {
+        font-size: 34px;
+    }
+
+    .nav-links {
+
+        gap: 20px;
+
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .page-header {
+        padding-top: 35px;
+    }
+
+    .book {
+
+        width: min(84vw, 360px);
+
+        height: min(125vw, 540px);
+
+        min-height: 410px;
+    }
+
+    .book-controls {
+        gap: 20px;
+    }
+
+    .closing-note p {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .book {
+        width: 86vw;
+        height: 125vw;
+        min-height: 390px;
+    }
+
+    .page-caption p {
+        font-size: 12px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sketch-page">
+
+
+<!-- =====================
+     NAVIGATION BAR
+====================== -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="logo">p.s.jaanneel ♡</a>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">Home</a>
+        </li>
+
+        <li>
+            <a href="about me.html">About Me</a>
+        </li>
+
+        <li>
+            <a href="portfolio.html" class="active">Portfolio</a>
+        </li>
+
+        <li>
+            <a href="contact.html">Contact</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =====================
+     PAGE HEADER
+====================== -->
+
+<header class="page-header">
+
+    <h1>Fashion Sketches</h1>
+
+    <p>From imagination to creation ♡</p>
+
+    <div class="header-divider">
+        ── ✧ ──
+    </div>
+
+</header>
+
+
+<!-- =====================
+     INTERACTIVE BOOK
+====================== -->
+
+<main class="book-container">
+
+    <div class="book" id="book">
+
+        <!--
+        THE 42 MAGAZINE PAGES
+        ARE AUTOMATICALLY CREATED
+        USING JAVASCRIPT BELOW.
+
+        Each design has:
+        1. Original sketch page
+        2. Real-life version page
+        -->
+
+    </div>
+
+
+    <!-- =====================
+         BOOK CONTROLS
+    ====================== -->
+
+    <div class="book-controls">
+
+        <button
+            class="arrow-btn"
+            id="prevBtn"
+            aria-label="Previous page"
+            disabled
+        >
+            &#8592;
+        </button>
+
+        <span class="page-counter" id="pageCounter">
+            01 / 42
+        </span>
+
+        <button
+            class="arrow-btn"
+            id="nextBtn"
+            aria-label="Next page"
+        >
+            &#8594;
+        </button>
+
+    </div>
+
+
+    <p class="book-instruction">
+        Turn the pages and watch my designs come to life ♡
+    </p>
+
+
+    <!-- COLLECTION INFORMATION -->
+
+    <div class="collection-note">
+
+        <h3>THE DESIGNER'S COLLECTION</h3>
+
+        <p>
+            Twenty-one designs, each beginning with
+            an idea and brought to life through creativity,
+            imagination, and a love for fashion.
+            Every sketch tells a story, and every creation
+            is a piece of that story.
+        </p>
+
+    </div>
+
+</main>
+
+
+<!-- =====================
+     CLOSING QUOTE
+====================== -->
+
+<div class="closing-note">
+
+    <p>
+        "Every masterpiece begins
+        with a single sketch."
+    </p>
+
+    <span>✧ ♡ ✧</span>
+
+</div>
+
+
+<!-- =====================
+     FOOTER
+====================== -->
+
+<footer>
+
+    <p>
+        © 2026 Janel's Little World
+        | Made with Love ♡
+    </p>
+
+</footer>
+
+
+</div>
+
+
+<!-- =====================
+     MAGAZINE JAVASCRIPT
+====================== -->
+
+<script>
+
+/*
+================================================
+21 DESIGNS = 42 MAGAZINE PAGES
+
+Each design has:
+- One sketch image
+- One real-life image
+- One title
+- One description for each version
+
+EDIT THE TITLES AND DESCRIPTIONS HERE.
+================================================
+*/
+
+
+const designs = [
+
+    {
+        title: "Design No. 01",
+        name: "The Art of Blooming",
+        sketch: "rose 1.jpg",
+        real: "rose 2.jpg",
+        sketchDetail: "An exploration of a rose-inspired silhouette.",
+        realDetail: "The finished interpretation, bringing the original concept to life."
+    },
+
+    {
+        title: "Design No. 02",
+        name: "The Floral Muse",
+        sketch: "ball strawflower 1.jpg",
+        real: "ball strawflower 2.jpg",
+        sketchDetail: "A floral-inspired design drawn from imagination.",
+        realDetail: "A wearable interpretation of the floral concept."
+    },
+
+    {
+        title: "Design No. 03",
+        name: "A Delicate Unfolding",
+        sketch: "drop strawflower 1.jpg",
+        real: "drop strawflower 2.jpg",
+        sketchDetail: "An exploration of the delicate structure and graceful movement of strawflower petals.",
+        realDetail: "A pink petal-structured gown finished with cascading embellishments."
+    },
+
+    {
+        title: "Design No. 04",
+        name: "The Romantic Silhouette",
+        sketch: "fitted strawflower 1.jpg",
+        real: "fitted strawflower 2.jpg",
+        sketchDetail: "An exploration of shape, movement, and silhouette.",
+        realDetail: "The completed design with its intended fabric and structure."
+    },
+
+    {
+        title: "Design No. 05",
+        name: "The Lily Collection",
+        sketch: "lily 1.jpg",
+        real: "lily 2.jpg",
+        sketchDetail: "A design inspired by the delicate beauty of lilies.",
+        realDetail: "The floral details transformed into a wearable piece."
+    },
+
+    {
+        title: "Design No. 06",
+        name: "The Golden Hour",
+        sketch: "sunflower 1.jpg",
+        real: "sunflower 2.jpg",
+        sketchDetail: "A golden-toned concept with elegant proportions.",
+        realDetail: "The finished design with its golden details."
+    },
+
+    {
+        title: "Design No. 07",
+        name: "The Enchanted Garden",
+        sketch: "water lily 1.jpg",
+        real: "water lily 2.jpg",
+        sketchDetail: "A nature-inspired fashion illustration.",
+        realDetail: "The imagined garden brought into a fashion design."
+    },
+
+    {
+        title: "Design No. 08",
+        name: "The Midnight Muse",
+        sketch: "coffee 1.jpg",
+        real: "coffee 2.jpg",
+        sketchDetail: "A dramatic concept with a distinctive silhouette.",
+        realDetail: "The completed design with a bold and elegant character."
+    },
+
+    {
+        title: "Design No. 09",
+        name: "A Taste of Extravagance",
+        sketch: "donut 1.jpg",
+        real: "donut 2.jpg",
+        sketchDetail: "A playful interpretation of a chocolate donut.",
+        realDetail: "A sculptural dessert-inspired textures."
+    },
+
+    {
+        title: "Design No. 10",
+        name: "The Strawberry Dream",
+        sketch: "mcflurry 1.jpg",
+        real: "mcflurry 2.jpg",
+        sketchDetail: "The original illustration and first concept of the design.",
+        realDetail: "The finished interpretation, bringing the original concept to life."
+    },
+
+    {
+        title: "Design No. 11",
+        name: "Layers of Indulgence",
+        sketch: "pistachio 1.jpg",
+        real: "pistachio 2.jpg",
+        sketchDetail: "A pistachio sundae-inspired design.",
+        realDetail: "The final creation with a striking pistachio identity."
+    },
+
+    {
+        title: "Design No. 12",
+        name: "The Soft Elegance",
+        sketch: "strawberry 1.jpg",
+        real: "strawberry 2.jpg",
+        sketchDetail: "A creation that captures the fruit's sweetness.",
+        realDetail: "The soft and elegant concept brought to life."
+    },
+
+    {
+        title: "Design No. 13",
+        name: "The Couture Dream",
+        sketch: "tea 1.jpg",
+        real: "tea 2.jpg",
+        sketchDetail: "An experimental couture-inspired illustration.",
+        realDetail: "The finished couture interpretation."
+    },
+
+    {
+        title: "Design No. 14",
+        name: "The Untamed Queen",
+        sketch: "lion 1.jpg",
+        real: "lion 2.jpg",
+        sketchDetail: "A tribute to the lion's majestic presence.",
+        realDetail: "A refined safari-inspired ensemble."
+    },
+
+    {
+        title: "Design No. 15",
+        name: "Beauty Beyond Patterns",
+        sketch: "zebra 1.jpg",
+        real: "zebra 2.jpg",
+        sketchDetail: "A dramatic and imaginative fashion concept.",
+        realDetail: "The enchanting concept transformed into a real outfit."
+    },
+
+    {
+        title: "Design No. 16",
+        name: "The Modern Classic",
+        sketch: "denim 1.jpg",
+        real: "denim 2.jpg",
+        sketchDetail: "A modern concept inspired by timeless fashion.",
+        realDetail: "A contemporary interpretation of a classic design."
+    },
+
+    {
+        title: "Design No. 17",
+        name: "Terra Viva",
+        sketch: "earth 1.jpg",
+        real: "earth 2.jpg",
+        sketchDetail: "A botanical interpretation of Earth.",
+        realDetail: "The nature-inspired gown."
+    },
+
+    {
+        title: "Design No. 18",
+        name: "Aetheria",
+        sketch: "air 1.jpg",
+        real: "air 2.jpg",
+        sketchDetail: "A ethereal concept inspired by the movement of air.",
+        realDetail: "Seeing the unseen."
+    },
+
+    {
+        title: "Design No. 19",
+        name: "Ignis",
+        sketch: "fire 1.jpg",
+        real: "fire 2.jpg",
+        sketchDetail: "An interpretation of fire's untamed nature.",
+        realDetail: "The art of becoming flame."
+    },
+
+    {
+        title: "Design No. 20",
+        name: "Unda",
+        sketch: "waves 1.jpg",
+        real: "waves 2.jpg",
+        sketchDetail: "A flowing couture gown with wave-like sculptural details.",
+        realDetail: "The rhythm of waves."
+    },
+
+    {
+        title: "Design No. 21",
+        name: "Cascadia",
+        sketch: "falls 1.jpg",
+        real: "falls 2.jpg",
+        sketchDetail: "Exploring the elegance of cascading water.",
+        realDetail: "The beauty of falling."
+    }
+
+];
+
+
+/* ==========================================
+   CREATE THE 42 MAGAZINE PAGES
+========================================== */
+
+const book = document.getElementById("book");
+
+let pageNumber = 0;
+
+designs.forEach((design, index) => {
+
+    /*
+    FIRST PAGE: ORIGINAL SKETCH
+    */
+
+    createPage(
+        design.sketch,
+        design.title,
+        design.name + " — Original Sketch",
+        design.sketchDetail,
+        "ORIGINAL SKETCH",
+        index
+    );
+
+
+    /*
+    SECOND PAGE: REAL-LIFE VERSION
+    */
+
+    createPage(
+        design.real,
+        design.title,
+        design.name + " — Real-Life Version",
+        design.realDetail,
+        "REAL-LIFE CREATION",
+        index
+    );
+
+});
+
+
+/* ==========================================
+   PAGE CREATION FUNCTION
+========================================== */
+
+function createPage(
+    imagePath,
+    title,
+    subtitle,
+    description,
+    label,
+    designIndex
+) {
+
+    const page = document.createElement("div");
+
+    page.className = "magazine-page";
+
+    page.style.zIndex = 42 - pageNumber;
+
+    page.innerHTML = `
+
+        <div class="page-front">
+
+            <div class="page-photo">
+
+                <img
+                    src="${imagePath}"
+                    alt="${subtitle}"
+                    loading="lazy"
+                >
+
+                <span class="image-label">
+                    ${label}
+                </span>
+
+            </div>
+
+            <div class="page-caption">
+
+                <h2>${subtitle}</h2>
+
+                <p>${description}</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="page-back">
+
+            <div class="back-decoration">
+
+                <div class="ornament">
+                    ✧ ❀ ✧
+                </div>
+
+                <p>
+                    Art begins with imagination
+                </p>
+
+                <span>
+                    JANEL'S FASHION ARCHIVE
+                </span>
+
+            </div>
+
+        </div>
+
+    `;
+
+    book.appendChild(page);
+
+    pageNumber++;
+
+}
+
+
+/* ==========================================
+   BOOK PAGE-TURNING SYSTEM
+========================================== */
+
+const pages = document.querySelectorAll(".magazine-page");
+
+const nextBtn = document.getElementById("nextBtn");
+
+const prevBtn = document.getElementById("prevBtn");
+
+const pageCounter = document.getElementById("pageCounter");
+
+let currentPage = 0;
+
+let isTurning = false;
+
+
+/* ==========================================
+   UPDATE BOOK
+========================================== */
+
+function updateBook() {
+
+    pages.forEach((page, index) => {
+
+        if (index < currentPage) {
+
+            page.classList.add("flipped");
+
+            page.style.zIndex = index + 1;
+
+        } else {
+
+            page.classList.remove("flipped");
+
+            page.style.zIndex = pages.length - index;
+
+        }
+
+    });
+
+
+    /* PAGE NUMBER */
+
+    pageCounter.textContent =
+
+        String(currentPage + 1).padStart(2, "0")
+
+        + " / "
+
+        + String(pages.length).padStart(2, "0");
+
+
+    /* BUTTON STATES */
+
+    prevBtn.disabled = currentPage === 0;
+
+    nextBtn.disabled = currentPage === pages.length - 1;
+
+}
+
+
+/* ==========================================
+   NEXT PAGE
+========================================== */
+
+nextBtn.addEventListener("click", () => {
+
+    if (
+        currentPage < pages.length - 1 &&
+        !isTurning
+    ) {
+
+        isTurning = true;
+
+        currentPage++;
+
+        updateBook();
+
+        setTimeout(() => {
+
+            isTurning = false;
+
+        }, 1050);
+
+    }
+
+});
+
+
+/* ==========================================
+   PREVIOUS PAGE
+========================================== */
+
+prevBtn.addEventListener("click", () => {
+
+    if (
+        currentPage > 0 &&
+        !isTurning
+    ) {
+
+        isTurning = true;
+
+        currentPage--;
+
+        updateBook();
+
+        setTimeout(() => {
+
+            isTurning = false;
+
+        }, 1050);
+
+    }
+
+});
+
+
+/* ==========================================
+   KEYBOARD NAVIGATION
+========================================== */
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "ArrowRight") {
+
+        nextBtn.click();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        prevBtn.click();
+
+    }
+
+});
+
+
+/* ==========================================
+   INITIALIZE BOOK
+========================================== */
+
+updateBook();
+
+</script>
+
+</body>
+</html>

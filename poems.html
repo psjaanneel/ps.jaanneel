@@ -1,0 +1,1790 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Poetry Collection | Janel</title>
+
+<!-- VOGUE-INSPIRED FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #310710;
+    overflow-x: hidden;
+}
+
+
+/* =================================
+   WEBSITE BACKGROUND IMAGE
+================================= */
+
+.poems-page {
+
+    min-height: 100vh;
+    width: 100%;
+
+    position: relative;
+
+    background-image:
+        linear-gradient(
+            rgba(42, 5, 14, 0.65),
+            rgba(42, 5, 14, 0.72)
+        ),
+        url("4poems.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding-bottom: 40px;
+}
+
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+
+    width: 100%;
+    min-height: 80px;
+
+    padding: 18px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(48, 5, 14, 0.97);
+
+    border-bottom: 2px solid #b99751;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    animation: slideDown 1s ease;
+}
+
+.logo {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+	font-style: italic;
+
+    color: #dfc17e;
+    text-decoration: none;
+
+    transition: 0.4s ease;
+}
+
+.logo:hover {
+
+    color: white;
+    transform: scale(1.1);
+}
+
+.nav-links {
+
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    list-style: none;
+}
+
+.nav-links a {
+
+    font-family: 'Bodoni Moda', serif;
+    font-size: 16px;
+
+    letter-spacing: 1px;
+
+    color: #fff5e9;
+    text-decoration: none;
+
+    position: relative;
+
+    transition: 0.4s ease;
+}
+
+.nav-links a::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 0;
+    height: 1.5px;
+
+    left: 50%;
+    bottom: -8px;
+
+    background: #d4af37;
+
+    transform: translateX(-50%);
+
+    transition: width 0.4s ease;
+}
+
+.nav-links a:hover {
+
+    color: #dfc17e;
+    transform: translateY(-4px);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a.active {
+    color: #dfc17e;
+}
+
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* =================================
+   PAGE HEADER
+================================= */
+
+.page-header {
+
+    text-align: center;
+
+    padding: 40px 15px 25px;
+
+    animation: fadeIn 1.5s ease;
+}
+
+.page-header h1 {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: clamp(50px, 8vw, 85px);
+
+    font-weight: normal;
+
+    color: #e5c477;
+}
+
+.page-header p {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 16px;
+    font-style: italic;
+
+    letter-spacing: 2px;
+
+    color: #fff5e9;
+
+    margin-top: 5px;
+}
+
+.header-divider {
+
+    color: #d4af37;
+
+    font-size: 23px;
+
+    letter-spacing: 8px;
+
+    margin-top: 12px;
+}
+
+
+/* =================================
+   BOOK CONTAINER
+================================= */
+
+.book-container {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 15px;
+
+    perspective: 1800px;
+}
+
+
+/* =================================
+   MAGAZINE BOOK
+================================= */
+
+.book {
+
+    width: min(86vw, 410px);
+
+    height: min(125vw, 610px);
+
+    min-height: 440px;
+    max-height: 610px;
+
+    position: relative;
+
+    transform-style: preserve-3d;
+
+    filter:
+        drop-shadow(0 15px 20px rgba(0,0,0,0.55));
+}
+
+
+/* BOOK SPINE */
+
+.book::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: -7px;
+
+    width: 8px;
+
+    background: linear-gradient(
+        to right,
+        #4a111e,
+        #d4af37,
+        #6b2430
+    );
+
+    z-index: 100;
+}
+
+
+/* =================================
+   MAGAZINE PAGES
+================================= */
+
+.magazine-page {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    transform-origin: left center;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 1s cubic-bezier(.65,0,.35,1);
+
+    background: #f5e8d8;
+
+    border: 2px solid #d4af37;
+
+    backface-visibility: hidden;
+}
+
+.magazine-page.flipped {
+
+    transform: rotateY(-180deg);
+}
+
+
+/* =================================
+   FRONT PAGE
+================================= */
+
+.page-front {
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #f5e8d8;
+
+    overflow: hidden;
+
+    backface-visibility: hidden;
+}
+
+
+/* INNER GOLD FRAME */
+
+.page-front::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 9px;
+
+    border: 1px solid rgba(169, 128, 61, 0.85);
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+
+/* =================================
+   POETRY PHOTO SLOT
+================================= */
+
+.poem-photo {
+
+    width: 100%;
+    height: 75%;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #4a111e;
+}
+
+.poem-photo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+    transition: transform 1s ease;
+}
+
+.magazine-page:hover .poem-photo img {
+
+    transform: scale(1.04);
+}
+
+
+/* IMAGE LABEL */
+
+.image-label {
+
+    position: absolute;
+
+    top: 23px;
+    left: 22px;
+
+    padding: 6px 13px;
+
+    background: rgba(55, 8, 19, 0.85);
+
+    border: 1px solid #d4af37;
+
+    color: #f4dfad;
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    z-index: 4;
+}
+
+
+/* =================================
+   POEM TITLE AND PARAGRAPH
+================================= */
+
+.poem-caption {
+
+    height: 25%;
+
+    min-height: 110px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background: #f5e8d8;
+
+    padding: 12px 20px;
+}
+
+.poem-caption h2 {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: clamp(19px, 4.5vw, 26px);
+
+    font-weight: 500;
+    font-style: italic;
+
+    letter-spacing: 1px;
+
+    color: #641d2d;
+
+    margin-bottom: 8px;
+}
+
+.poem-caption p {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 14px;
+    font-style: italic;
+
+    line-height: 1.45;
+
+    color: #805c47;
+}
+
+
+/* =================================
+   FIRST PAGE - INTRODUCTION
+================================= */
+
+.intro-page {
+
+    width: 100%;
+    height: 100%;
+
+    padding: 35px 28px 25px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fff8ed 0%,
+            #f5e8d8 75%,
+            #ead6c1 100%
+        );
+
+    overflow-y: auto;
+}
+
+.intro-ornament {
+
+    font-size: 25px;
+
+    color: #b58b45;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 12px;
+}
+
+.intro-page h2 {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: clamp(38px, 8vw, 55px);
+
+    font-weight: normal;
+
+    color: #641d2d;
+
+    margin-bottom: 5px;
+}
+
+.intro-subtitle {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    color: #a27c4d;
+
+    margin-bottom: 22px;
+}
+
+.intro-divider {
+
+    color: #b58b45;
+
+    font-size: 20px;
+
+    margin: 12px 0;
+}
+
+.intro-paragraphs {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    text-align: justify;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+
+    color: #583b32;
+}
+
+.intro-paragraphs p:first-child::first-letter {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 32px;
+
+    color: #8c293e;
+
+    float: left;
+
+    line-height: 0.9;
+
+    padding-right: 4px;
+}
+
+.intro-quote {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 24px;
+
+    color: #762638;
+
+    padding-top: 15px;
+}
+
+.intro-footer {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: #a27c4d;
+
+    margin-top: 15px;
+}
+
+
+/* =================================
+   BACK OF MAGAZINE PAGE
+================================= */
+
+.page-back {
+
+    position: absolute;
+    inset: 0;
+
+    transform: rotateY(180deg);
+
+    backface-visibility: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #5c1728,
+        #310710
+    );
+
+    border: 5px double #d4af37;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-decoration {
+
+    width: 85%;
+    height: 90%;
+
+    border: 1px solid #d4af37;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #e5c477;
+
+    text-align: center;
+}
+
+.back-decoration .ornament {
+
+    font-size: 40px;
+    margin: 12px;
+}
+
+.back-decoration p {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+}
+
+.back-decoration span {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    margin-top: 10px;
+}
+
+
+/* =================================
+   BOOK CONTROLS
+================================= */
+
+.book-controls {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+
+    margin-top: 25px;
+}
+
+
+/* ARROWS */
+
+.arrow-btn {
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    border: 1px solid #d4af37;
+
+    background: rgba(65, 12, 25, 0.9);
+
+    color: #e5c477;
+
+    font-size: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.4s ease;
+}
+
+.arrow-btn:hover {
+
+    background: #d4af37;
+
+    color: #350810;
+
+    transform: scale(1.15);
+}
+
+.arrow-btn:disabled {
+
+    opacity: 0.3;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* PAGE COUNTER */
+
+.page-counter {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    color: #fff5e9;
+
+    min-width: 100px;
+
+    text-align: center;
+}
+
+
+/* INSTRUCTIONS */
+
+.book-instruction {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 17px;
+
+    font-style: italic;
+
+    color: #e5c477;
+
+    text-align: center;
+
+    margin-top: 18px;
+}
+
+
+/* =================================
+   COLLECTION NOTE
+================================= */
+
+.collection-note {
+
+    max-width: 550px;
+
+    margin: 35px auto 0;
+
+    padding: 22px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(212,175,55,0.65);
+
+    border-bottom: 1px solid rgba(212,175,55,0.65);
+}
+
+.collection-note h3 {
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: 17px;
+
+    color: #e5c477;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+.collection-note p {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 16px;
+
+    color: #fff5e9;
+
+    line-height: 1.7;
+}
+
+
+/* =================================
+   CLOSING QUOTE
+================================= */
+
+.closing-note {
+
+    text-align: center;
+
+    padding: 40px 15px 45px;
+}
+
+.closing-note p {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 35px;
+
+    color: #e5c477;
+}
+
+.closing-note span {
+
+    display: block;
+
+    font-size: 23px;
+
+    color: #d4af37;
+
+    margin-top: 10px;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+
+    background: #350810;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border-top: 2px solid #b99751;
+}
+
+footer p {
+
+    font-family: 'Bodoni Moda', serif;
+
+    color: #e4cfaa;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes slideDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        padding: 17px 5%;
+    }
+
+    .logo {
+        font-size: 34px;
+    }
+
+    .nav-links {
+
+        gap: 20px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .page-header {
+        padding-top: 35px;
+    }
+
+    .book {
+
+        width: min(84vw, 360px);
+
+        height: min(125vw, 540px);
+
+        min-height: 410px;
+    }
+
+    .intro-page {
+
+        padding: 28px 22px 20px;
+    }
+
+    .intro-paragraphs {
+
+        font-size: 14px;
+
+        gap: 12px;
+    }
+
+    .intro-quote {
+        font-size: 21px;
+    }
+
+    .book-controls {
+        gap: 20px;
+    }
+
+    .closing-note p {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .book {
+
+        width: 86vw;
+
+        height: 125vw;
+
+        min-height: 390px;
+    }
+
+    .intro-paragraphs {
+        font-size: 13px;
+    }
+
+    .poem-caption p {
+        font-size: 12px;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="poems-page">
+
+
+<!-- =================================
+     NAVIGATION BAR
+================================= -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="logo">
+        p.s.jaanneel ♡
+    </a>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">Home</a>
+        </li>
+
+        <li>
+            <a href="about me.html">About Me</a>
+        </li>
+
+        <li>
+            <a href="portfolio.html" class="active">Portfolio</a>
+        </li>
+
+        <li>
+            <a href="contact.html">Contact</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =================================
+     PAGE HEADER
+================================= -->
+
+<header class="page-header">
+
+    <h1>Poetry & Prose</h1>
+
+    <p>Words from the corners of my mind ♡</p>
+
+    <div class="header-divider">
+        ── ✧ ──
+    </div>
+
+</header>
+
+
+<!-- =================================
+     INTERACTIVE BOOK
+================================= -->
+
+<main class="book-container">
+
+
+    <div class="book" id="book">
+
+        <!--
+        JAVASCRIPT AUTOMATICALLY
+        CREATES 36 MAGAZINE PAGES.
+
+        PAGE 01 = INTRODUCTION
+        PAGE 02-36 = 35 POEMS
+        -->
+
+    </div>
+
+
+    <!-- BOOK CONTROLS -->
+
+    <div class="book-controls">
+
+        <button
+            class="arrow-btn"
+            id="prevBtn"
+            aria-label="Previous page"
+            disabled
+        >
+            &#8592;
+        </button>
+
+        <span class="page-counter" id="pageCounter">
+            01 / 36
+        </span>
+
+        <button
+            class="arrow-btn"
+            id="nextBtn"
+            aria-label="Next page"
+        >
+            &#8594;
+        </button>
+
+    </div>
+
+
+    <p class="book-instruction">
+        Turn the pages and discover the words within ♡
+    </p>
+
+
+    <!-- COLLECTION INFORMATION -->
+
+    <div class="collection-note">
+
+        <h3>A COLLECTION OF WORDS</h3>
+
+        <p>
+            A little collection of thoughts, feelings,
+            memories, and moments that found their way
+            into words. Some were written to understand,
+            some to remember, and some simply because
+            there were things my heart could not say
+            otherwise.
+        </p>
+
+    </div>
+
+</main>
+
+
+<!-- =================================
+     CLOSING QUOTE
+================================= -->
+
+<div class="closing-note">
+
+    <p>
+        "Some feelings are too beautiful
+        to remain unspoken."
+    </p>
+
+    <span>✧ ♡ ✧</span>
+
+</div>
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer>
+
+    <p>
+        © 2026 Janel's Little World
+        | Made with Love ♡
+    </p>
+
+</footer>
+
+
+</div>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+
+/* =================================
+   INTRODUCTION PAGE
+================================= */
+
+const introduction = {
+
+    paragraphs: [
+
+        "I have always found comfort in words. There are things I cannot easily explain through conversations, emotions that seem too complicated to describe, and thoughts that remain quietly in the back of my mind. Writing gives them somewhere to exist.",
+
+        "Poetry became a little space where I could be honest without having to explain myself. It allows me to express the things I feel, the things I have experienced, the things I have lost, and the things I am still learning to understand.",
+
+        "Some of my writings are about love, some about longing, some about growth, and others about the quiet beauty of ordinary moments. Not every piece has a happy ending, and not every line is meant to be understood by everyone.",
+
+    ],
+
+    quote: "- Ms. Annederstood -"
+
+};
+
+
+/* =================================
+   35 POEMS
+================================= */
+
+/*
+EDIT THE TITLE AND DESCRIPTION
+OF EACH POEM HERE.
+
+IMAGE FILES:
+images/poem-01.jpg
+images/poem-02.jpg
+...
+images/poem-35.jpg
+
+Each image fills the entire photo area.
+*/
+
+
+const poems = [
+
+    {
+        title: "Invisible String",
+        image: "IS.jpg",
+        detail: "For the love we were too afraid to claim. For the love and desires we were too stubborn to admit."
+    },
+
+    {
+        title: "My Love In A Cup Of Coffee",
+        image: "MLIACOC.jpg",
+        detail: "Us, what would it be like to have us? Now, as I take a sip... as my heart beats with the thought of you, I'll wait...I'll wait until the smell of my coffee reach you."
+    },
+
+    {
+        title: "The Echoing Heartbeats Of Two Silent Lovers",
+        image: "TEHOTSL.jpg",
+        detail: "In the quiet of this four-cornered room, nothing's louder than unspoken feelings. Nothing's louder than the echoes... of heartbeats shaped by two silent lovers."
+    },
+
+    {
+        title: "The Flavor Of You",
+        image: "TFOY.jpg",
+        detail: "Love is like cannibalism — it does not literally eat you, but it consumes you... every last part of you."
+    },
+
+    {
+        title: "The Love I Never Knew I Deserved",
+        image: "TLINKID.jpg",
+        detail: "For once, I wasn't loved because I loved, I was loved for who I truly am."
+    },
+
+    {
+        title: "The Sweetest Cup Of Coffee",
+        image: "TSCOC.jpg",
+        detail: "I discovered that the sweetest cup of coffee... is the one I get to enjoy with them. The sweetest laughters that could dry and hurt your throat, but heals your broken heart."
+    },
+
+    {
+        title: "Whispered By Heart, Held By Prayers",
+        image: "WBH,HBP.jpg",
+        detail: "I go at the candlelarium, light a candle for you, as if flame could carry what my voice cannot, I ignite a quiet hope within me and entrust your name to the silence of heaven."
+    },
+
+    {
+        title: "Unknown No. 3",
+        image: "UK3.jpg",
+        detail: "The feeling that holds together our fragile bones, I wonder how can we pretend we are not already breaking toward it? The quiet intoxication that melts every fear we've ever known, I wonder how long can our chest contain it before it spills into something irreversible?"
+    },
+
+    {
+        title: "Unknown No. 4",
+        image: "UK4.jpg",
+        detail: "Love is indeed scary, especially when it's too beautiful to even exist. Love is indeed scary, especially when it quiets the storm that has long ago made a home within you."
+    },
+
+    {
+        title: "Unknown No. 9",
+        image: "UK9.jpg",
+        detail: "And with you... fear learned how to retreat. Vulnerability felt like power, and strength... finally learned how to yield."
+    },
+
+    {
+        title: "Unknown No. 10",
+        image: "UK10.jpg",
+        detail: "So I'll let you go without ever having the chance to hold you,  all I'll hold onto this feeling as I let go of the chance of losing you."
+    },
+
+    {
+        title: "Unknown No. 15",
+        image: "UK15.jpg",
+        detail: "I suffer from the phantom feeling of your touch, even when it exists only inside my mind. I hope it does not frighten your soul away, but perhaps you should take it as a warning."
+    },
+
+    {
+        title: "One More Time, Then Never Again",
+        image: "OMT,TNA.jpg",
+        detail: "I once wished, prayed even... that this nothing would turn into something. Now I only pray to be freed from the torment of letting you go."
+    },
+
+    {
+        title: "Dying Deadly Rose",
+        image: "DDR.jpg",
+        detail: "If it's planted with poison, what makes the gardener afraid of its thorns?"
+    },
+
+    {
+        title: "I Became What I Once Feared",
+        image: "IBWIOF.jpg",
+        detail: "When your own light has faded away and everything in the light begins to haunt you, you learn to embrace the quiet of the dark, where seeing nothing feels safer than seeing at all."
+    },
+
+    {
+        title: "Bo/attled Plans",
+        image: "BA.jpg",
+        detail: "These bottled plans... were really bottled fears - fear of losing every battle, fear of keeping those bottles just plans."
+    },
+
+    {
+        title: "Sonder",
+        image: "Sonder.jpg",
+        detail: "Despite all that have passed by, it's only you I'm waiting for. Not to pass by, but to sit with me."
+    },
+
+    {
+        title: "Spine Unbroken",
+        image: "spine unbroken.jpg",
+        detail: "Once opened… would that soul, full of wonder, desire more pages, or wish it had never dared to open it?"
+    },
+
+    {
+        title: "The Bridge I Almost Crossed",
+        image: "TBIAC.jpg",
+        detail: "I got so desperate to escape, that I almost went to the wrong destination. I was so hungry for light, that I almost ended up somewhere darker."
+    },
+
+    {
+        title: "The Caged Freedom",
+        image: "TCF.jpg",
+        detail: "If something is meant to be free, why must freedom cost a life? If something is meant to be free, why must freedom cost everything?"
+    },
+
+    {
+        title: "The Chair I Almost Left",
+        image: "TCIAL.jpg",
+        detail: "For the constant failures, should I thank myself at all? Even when success is the ultimate goal? Even when success is the only point?"
+    },
+
+    {
+        title: "The Flowers That Never Bloomed",
+        image: "TFTNB.jpg",
+        detail: "But who carries the blame? Who is at fault? The gardener planting for the first time? Or the season that was never meant to bloom?"
+    },
+
+    {
+        title: "Withered Seed 13",
+        image: "WS13.jpg",
+        detail: "And perhaps that is what scares me most, finding a reason to stay at all. Because why would I ache to leave so badly if someone desperately wanted me to remain?"
+    },
+
+    {
+        title: "Withered Seed 15",
+        image: "WS15.jpg",
+        detail: "How is it that nobody hears my words, yet they still complain about my silence?"
+    },
+
+    {
+        title: "Withered Seed 16",
+        image: "WS16.jpg",
+        detail: "At moments when death clings tighter than life itself, is there even anything left that could still scare you? Can you still be killed, when part of you is dead long ago?"
+    },
+
+    {
+        title: "Withered Seed 17",
+        image: "WS17.jpg",
+        detail: "I wish I knew better. I wish I knew something other than leaving. It’s hard to escape when it’s your own thoughts you’re trying to outrun."
+    },
+
+    {
+        title: "An Emptiness Filled By Your Absence",
+        image: "AEFBYA.jpg",
+        detail: "You left every piece of you here as you took every piece of me with you."
+    },
+
+    {
+        title: "Body On Earth, Soul In Heaven",
+        image: "BOE,SIH.jpg",
+        detail: "I do believe in God's plans, that He gives a life to every soul so they could live... according to His plans. But when He took yours too early, does that mean He does not have at least a single one for you? Were His plans for you... passed on me?"
+    },
+
+    {
+        title: "The Morning After",
+        image: "TMA.jpg",
+        detail: "Every morning that arrives will feel like the morning after.  Every night I endure will feel like the night before."
+    },
+
+    {
+        title: "1st Sunday",
+        image: "1st S.jpg",
+        detail: "So how do I make a wish when I no longer believe in wishes?  How do I blow out this birthday candle when I never made a wish?"
+    },
+
+    {
+        title: "2nd Sunday",
+        image: "2nd S.jpg",
+        detail: "Since that day, every morning has felt like something I must endure. Since your soul found peace, mine has wandered without direction."
+    },
+
+    {
+        title: "Sunday Again 1",
+        image: "SA1.jpg",
+        detail: "For all the years I lived with you... I would give my heart, my soul, my life; I would give everything I own, just to have you back again."
+    },
+
+    {
+        title: "Sunday Again 15",
+        image: "SA15.jpg",
+        detail: "Losing you was the most unfamiliar thing... I am forced to be familiar with. Losing you was the change... that will remain constant in me."
+    },
+
+    {
+        title: "Sunday Again 16",
+        image: "SA16.jpg",
+        detail: "These pages will always call your name... the only difference now is that you will no longer respond."
+    },
+
+    {
+        title: "Sunday Again 18",
+        image: "SA18.jpg",
+        detail: "I cannot even remember the last time I told you I love you..."
+    }
+
+];
+
+
+/* =================================
+   CREATE THE BOOK
+================================= */
+
+const book = document.getElementById("book");
+
+let pageNumber = 0;
+
+
+/* =================================
+   CREATE INTRODUCTION PAGE
+================================= */
+
+function createIntroductionPage() {
+
+    const page = document.createElement("div");
+
+    page.className = "magazine-page";
+
+    page.style.zIndex = 36;
+
+    page.innerHTML = `
+
+        <div class="page-front">
+
+            <div class="intro-page">
+
+                <div>
+
+                    <div class="intro-ornament">
+                        ✧ ❀ ✧
+                    </div>
+
+                    <h2>Dear Reader,</h2>
+
+                    <div class="intro-subtitle">
+                        A little introduction
+                    </div>
+
+                    <div class="intro-divider">
+                        ── ✧ ──
+                    </div>
+
+                </div>
+
+
+                <div class="intro-paragraphs">
+
+                    ${introduction.paragraphs.map(
+                        paragraph => `<p>${paragraph}</p>`
+                    ).join("")}
+
+                </div>
+
+
+                <div>
+
+                    <div class="intro-divider">
+                        ── ❀ ──
+                    </div>
+
+                    <p class="intro-quote">
+                        ${introduction.quote}
+                    </p>
+
+                    <div class="intro-footer">
+                        A COLLECTION OF MY THOUGHTS
+                    </div>
+
+                    <div class="intro-ornament">
+                        ✧ ♡ ✧
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="page-back">
+
+            <div class="back-decoration">
+
+                <div class="ornament">
+                    ✧ ❀ ✧
+                </div>
+
+                <p>
+                    Words from within
+                </p>
+
+                <span>
+                    JANEL'S POETRY COLLECTION
+                </span>
+
+            </div>
+
+        </div>
+
+    `;
+
+    book.appendChild(page);
+
+    pageNumber++;
+
+}
+
+
+/* =================================
+   CREATE POEM PAGES
+================================= */
+
+function createPoemPage(poem, index) {
+
+    const page = document.createElement("div");
+
+    page.className = "magazine-page";
+
+    page.style.zIndex = 36 - pageNumber;
+
+    page.innerHTML = `
+
+        <div class="page-front">
+
+            <div class="poem-photo">
+
+                <img
+                    src="${poem.image}"
+                    alt="${poem.title}"
+                    loading="lazy"
+                >
+
+                <span class="image-label">
+                    POEM NO. ${String(index + 1).padStart(2, "0")}
+                </span>
+
+            </div>
+
+
+            <div class="poem-caption">
+
+                <h2>
+                    ${poem.title}
+                </h2>
+
+                <p>
+                    ${poem.detail}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="page-back">
+
+            <div class="back-decoration">
+
+                <div class="ornament">
+                    ✧ ❀ ✧
+                </div>
+
+                <p>
+                    Words from within
+                </p>
+
+                <span>
+                    JANEL'S POETRY COLLECTION
+                </span>
+
+            </div>
+
+        </div>
+
+    `;
+
+    book.appendChild(page);
+
+    pageNumber++;
+
+}
+
+
+/* =================================
+   GENERATE ALL 36 PAGES
+================================= */
+
+/* FIRST PAGE: INTRODUCTION */
+
+createIntroductionPage();
+
+
+/* REMAINING 35 PAGES: POEMS */
+
+poems.forEach((poem, index) => {
+
+    createPoemPage(poem, index);
+
+});
+
+
+/* =================================
+   BOOK PAGE-TURNING SYSTEM
+================================= */
+
+const pages = document.querySelectorAll(".magazine-page");
+
+const nextBtn = document.getElementById("nextBtn");
+
+const prevBtn = document.getElementById("prevBtn");
+
+const pageCounter = document.getElementById("pageCounter");
+
+let currentPage = 0;
+
+let isTurning = false;
+
+
+/* =================================
+   UPDATE BOOK
+================================= */
+
+function updateBook() {
+
+    pages.forEach((page, index) => {
+
+        if (index < currentPage) {
+
+            page.classList.add("flipped");
+
+            page.style.zIndex = index + 1;
+
+        } else {
+
+            page.classList.remove("flipped");
+
+            page.style.zIndex = pages.length - index;
+
+        }
+
+    });
+
+
+    /* PAGE COUNTER */
+
+    pageCounter.textContent =
+
+        String(currentPage + 1).padStart(2, "0")
+
+        + " / "
+
+        + String(pages.length).padStart(2, "0");
+
+
+    /* BUTTON STATES */
+
+    prevBtn.disabled = currentPage === 0;
+
+    nextBtn.disabled = currentPage === pages.length - 1;
+
+}
+
+
+/* =================================
+   NEXT PAGE
+================================= */
+
+nextBtn.addEventListener("click", () => {
+
+    if (
+        currentPage < pages.length - 1 &&
+        !isTurning
+    ) {
+
+        isTurning = true;
+
+        currentPage++;
+
+        updateBook();
+
+        setTimeout(() => {
+
+            isTurning = false;
+
+        }, 1050);
+
+    }
+
+});
+
+
+/* =================================
+   PREVIOUS PAGE
+================================= */
+
+prevBtn.addEventListener("click", () => {
+
+    if (
+        currentPage > 0 &&
+        !isTurning
+    ) {
+
+        isTurning = true;
+
+        currentPage--;
+
+        updateBook();
+
+        setTimeout(() => {
+
+            isTurning = false;
+
+        }, 1050);
+
+    }
+
+});
+
+
+/* =================================
+   KEYBOARD NAVIGATION
+================================= */
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "ArrowRight") {
+
+        nextBtn.click();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        prevBtn.click();
+
+    }
+
+});
+
+
+/* =================================
+   INITIALIZE BOOK
+================================= */
+
+updateBook();
+
+
+</script>
+
+</body>
+</html>
